@@ -2,14 +2,14 @@
 
 A real-world performance comparison between PHP (Laravel 11) and Go (Fiber) with a 500K+ record database.
 
-## Results Summary
+## Results Summary (3-Way Benchmark)
 
-| Endpoint | PHP (ms) | Go (ms) | Difference |
-|----------|----------|---------|------------|
-| Health Check | ~100 | ~2 | Go 50x faster |
-| Users (paginated) | ~130 | ~5 | Go 26x faster |
-| Products | ~140 | ~11 | Go 13x faster |
-| **Stats (heavy)** | **~30,000** | **~1,500** | **Go 20x faster** |
+| Endpoint | Laravel (ms) | Slim (ms) | Go (ms) | Difference |
+|----------|--------------|-----------|---------|------------|
+| Health Check | ~22 | ~6 | ~0.7 | Go 30x faster |
+| **Stats (heavy)** | **~31,119** | **~30,649** | **~1,562** | **Go 20x faster** |
+
+*Note: Stats endpoint performs 12+ SQL aggregation queries on 500K records. All implementations use raw SQL subqueries for user counts to ensure fair comparison.*
 
 ## System Specs (Test Environment)
 
@@ -34,16 +34,20 @@ A real-world performance comparison between PHP (Laravel 11) and Go (Fiber) with
 ├── php-benchmark/          # Laravel 11 + Octane
 │   ├── app/Models/         # Eloquent models
 │   ├── app/Http/Controllers/Api/
-│   ├── database/migrations/
-│   └── database/seeders/
+│   └── ...
+│
+├── slim-benchmark/         # Slim 4 (Micro-framework)
+│   ├── src/Models.php      # Same Eloquent models
+│   ├── public/index.php    # API routes
+│   └── ...
 │
 ├── go-benchmark/           # Go + Fiber + GORM
 │   ├── models/
 │   ├── handlers/
-│   ├── database/
-│   └── main.go
+│   └── ...
 │
-├── benchmark-reddit.ps1    # Benchmark script
+├── benchmark-3way.ps1      # 3-way Benchmark script
+├── benchmark-production.ps1
 └── README.md
 ```
 
