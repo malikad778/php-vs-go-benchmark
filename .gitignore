@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+vendor/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# PHP
+php-benchmark/vendor/
+php-benchmark/.env
+php-benchmark/storage/*.key
+php-benchmark/storage/logs/*
+php-benchmark/bootstrap/cache/*
+composer.phar
+
+# Go
+go-benchmark/*.exe
+go-benchmark/benchmark-prod.exe
+
+# OS
+.DS_Store
+Thumbs.db
+*.log
+
+# Test outputs
+*.bat.log
