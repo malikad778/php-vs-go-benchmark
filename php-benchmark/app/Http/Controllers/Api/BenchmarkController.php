@@ -99,8 +99,13 @@ class BenchmarkController extends Controller
         $stats = [
             'users' => [
                 'total' => User::count(),
-                'with_orders' => User::has('orders')->count(),
-                'without_orders' => User::doesntHave('orders')->count(),
+                // Use raw SQL like Go version for fair comparison
+                'with_orders' => DB::table('users')
+                    ->whereIn('id', DB::table('orders')->select('user_id')->distinct())
+                    ->count(),
+                'without_orders' => User::count() - DB::table('users')
+                    ->whereIn('id', DB::table('orders')->select('user_id')->distinct())
+                    ->count(),
             ],
             'products' => [
                 'total' => Product::count(),
